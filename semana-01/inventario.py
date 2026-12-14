@@ -1,0 +1,118 @@
+def agregar_producto(inventario, nombre, precio, cantidad):
+    for producto in inventario:
+        if producto.get("nombre").lower() == nombre.lower():
+            return False
+    inventario.append({"nombre": nombre, "precio": precio, "cantidad": cantidad})
+    return True
+
+
+def buscar_producto(inventario, nombre):
+    for producto in inventario:
+        if producto.get("nombre").lower() == nombre.lower():
+            return producto
+    return None
+
+
+def valor_total(inventario):
+    total = 0
+    for producto in inventario:
+        total = total + (producto.get("precio") * producto.get("cantidad"))
+    return total
+
+
+def actualizar_cantidad(inventario, nombre, nueva_cantidad):
+    for producto in inventario:
+        if producto.get("nombre").lower() == nombre.lower():
+            producto["cantidad"] = nueva_cantidad
+            return True
+    return False
+
+
+def eliminar_producto(inventario, nombre):
+    for producto in inventario:
+        if producto.get("nombre").lower() == nombre.lower():
+            inventario.remove(producto)
+            return True
+    return False
+
+
+def mostrar_inventario(inventario):
+    print("=== Inventario ===")
+    if not inventario:
+        print("El inventario está vacío.")
+    else:
+        for numero, producto in enumerate(inventario, start=1):
+            print(
+                f"{numero}. {producto.get('nombre')} | ${producto.get('precio')} | {producto.get('cantidad')} unidades"
+            )
+
+
+def mostrar_menu():
+    print(
+        "=== Inventario ===\n"
+        "1. Agregar producto\n"
+        "2. Listar productos\n"
+        "3. Buscar producto\n"
+        "4. Actualizar cantidad\n"
+        "5. Eliminar producto\n"
+        "6. Valor total del inventario\n"
+        "7. Salir"
+    )
+
+
+def main():
+    run = True
+    inventario = []
+    while run:
+        mostrar_menu()
+        opcion = input("Elige una opción: ")
+        match opcion:
+            case "1":
+                print("== Digite los datos del producto ==")
+                nombre = input("Ingrese el nombre del producto: ")
+                precio = float(input("Ingrese el precio del producto: "))
+                cantidad = int(input("Ingrese la cantidad del producto: "))
+                if agregar_producto(inventario, nombre, precio, cantidad):
+                    print("Producto agregado.")
+                else:
+                    print(
+                        "El producto que intentaste agregar ya existe en el inventario."
+                    )
+            case "2":
+                mostrar_inventario(inventario)
+            case "3":
+                nombre = input("Ingrese el nombre del producto que quiere buscar: ")
+                producto = buscar_producto(inventario, nombre)
+                if producto:
+                    print(
+                        f"{producto.get('nombre')} | ${producto.get('precio')} | {producto.get('cantidad')} unidades"
+                    )
+                else:
+                    print("No se encontró el producto con ese nombre en el inventario.")
+            case "4":
+                nombre = input("Ingrese el nombre del producto que va a actualizar: ")
+                nueva_cantidad = int(
+                    input(
+                        "Ingrese la nueva cantidad del producto que va a actualizar: "
+                    )
+                )
+                if actualizar_cantidad(inventario, nombre, nueva_cantidad):
+                    print("Producto actualizado.")
+                else:
+                    print("No se encontró el producto con ese nombre en el inventario.")
+            case "5":
+                nombre = input("Ingrese el nombre del producto que va a eliminar: ")
+                if eliminar_producto(inventario, nombre):
+                    print("Producto eliminado.")
+                else:
+                    print("No se encontró el producto con ese nombre en el inventario.")
+            case "6":
+                print(f"El valor total del inventario es ${valor_total(inventario)}")
+            case "7":
+                run = False
+            case _:
+                print("Opción inválida.")
+
+
+if __name__ == "__main__":
+    main()

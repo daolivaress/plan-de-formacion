@@ -53,5 +53,5 @@ def main():
             case _:
                 print("Opción inválida.")
 
-
-main()
+if __name__ == "__main__":
+  main()

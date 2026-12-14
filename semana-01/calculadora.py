@@ -51,7 +51,7 @@ def main():
             case "5":
                 run = False
             case _:
-                print("Opción invalida.")
+                print("Opción inválida.")
 
 
 main()

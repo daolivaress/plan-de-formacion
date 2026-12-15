@@ -47,6 +47,14 @@ def mostrar_inventario(inventario):
             )
 
 
+def productos_con_poco_stock(inventario):
+    lista = []
+    for producto in inventario:
+        if producto.get("cantidad") < 5:
+            lista.append(producto)
+    return lista
+
+
 def mostrar_menu():
     print(
         "=== Inventario ===\n"
@@ -56,7 +64,8 @@ def mostrar_menu():
         "4. Actualizar cantidad\n"
         "5. Eliminar producto\n"
         "6. Valor total del inventario\n"
-        "7. Salir"
+        "7. Productos con poco stock\n"
+        "8. Salir"
     )
 
 
@@ -109,6 +118,18 @@ def main():
             case "6":
                 print(f"El valor total del inventario es ${valor_total(inventario)}")
             case "7":
+                if not inventario:
+                    print("No hay productos en el inventario.")
+                else:
+                    lista = productos_con_poco_stock(inventario)
+                    if lista:
+                        for numero, producto in enumerate(lista, start=1):
+                            print(
+                                f"{numero}. {producto.get('nombre')} | ${producto.get('precio')} | {producto.get('cantidad')} unidades"
+                            )
+                    else:
+                        print("No hay productos con poco stock.")
+            case "8":
                 run = False
             case _:
                 print("Opción inválida.")

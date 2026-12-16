@@ -1,4 +1,4 @@
-from entradas import leer_decimal, leer_entero
+from entradas import leer_decimal
 
 
 def sumar(a, b):

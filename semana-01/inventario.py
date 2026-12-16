@@ -107,7 +107,7 @@ def main():
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "4":
                 nombre = input("Ingrese el nombre del producto que va a actualizar: ")
-                nueva_cantidad = leer_entero("Ingrese la cantidad del producto: ", 0)
+                nueva_cantidad = leer_entero("Ingrese la nueva cantidad del producto: ", 0)
                 if actualizar_cantidad(inventario, nombre, nueva_cantidad):
                     print("Producto actualizado.")
                 else:

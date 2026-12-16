@@ -1,3 +1,6 @@
+from entradas import leer_decimal, leer_entero
+
+
 def sumar(a, b):
     return a + b
 
@@ -30,24 +33,24 @@ def main():
         opcion = input("Elige una opción: ")
         match opcion:
             case "1":
-                a = float(input("Primer número: "))
-                b = float(input("Segundo número: "))
+                a = leer_decimal("Primer número: ")
+                b = leer_decimal("Segundo número: ")
                 print(sumar(a, b))
             case "2":
-                a = float(input("Primer número: "))
-                b = float(input("Segundo número: "))
+                a = leer_decimal("Primer número: ")
+                b = leer_decimal("Segundo número: ")
                 print(restar(a, b))
             case "3":
-                a = float(input("Primer número: "))
-                b = float(input("Segundo número: "))
+                a = leer_decimal("Primer número: ")
+                b = leer_decimal("Segundo número: ")
                 print(multiplicar(a, b))
             case "4":
-                a = float(input("Primer número: "))
-                b = float(input("Segundo número: "))
-                if b == 0:
-                    print("No se puede dividir entre cero.")
-                else:
+                a = leer_decimal("Primer número: ")
+                b = leer_decimal("Segundo número: ")
+                try:
                     print(dividir(a, b))
+                except ZeroDivisionError:
+                    print("No se puede dividir entre cero.")
             case "5":
                 run = False
             case _:

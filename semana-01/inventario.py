@@ -1,3 +1,6 @@
+from entradas import leer_decimal, leer_entero
+
+
 def agregar_producto(inventario, nombre, precio, cantidad):
     for producto in inventario:
         if producto.get("nombre").lower() == nombre.lower():
@@ -78,9 +81,13 @@ def main():
         match opcion:
             case "1":
                 print("== Digite los datos del producto ==")
-                nombre = input("Ingrese el nombre del producto: ")
-                precio = float(input("Ingrese el precio del producto: "))
-                cantidad = int(input("Ingrese la cantidad del producto: "))
+                nombre = input("Ingrese el nombre del producto: ").strip()
+                while not nombre:
+                    nombre = input(
+                        "El nombre no puede estar vacío. Ingrese el nombre del producto: "
+                    ).strip()
+                precio = leer_decimal("Ingrese el precio del producto: ", 0)
+                cantidad = leer_entero("Ingrese la cantidad del producto: ", 0)
                 if agregar_producto(inventario, nombre, precio, cantidad):
                     print("Producto agregado.")
                 else:
@@ -100,11 +107,7 @@ def main():
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "4":
                 nombre = input("Ingrese el nombre del producto que va a actualizar: ")
-                nueva_cantidad = int(
-                    input(
-                        "Ingrese la nueva cantidad del producto que va a actualizar: "
-                    )
-                )
+                nueva_cantidad = leer_entero("Ingrese la cantidad del producto: ", 0)
                 if actualizar_cantidad(inventario, nombre, nueva_cantidad):
                     print("Producto actualizado.")
                 else:

@@ -97,7 +97,7 @@ def main():
             case "2":
                 mostrar_inventario(inventario)
             case "3":
-                nombre = input("Ingrese el nombre del producto que quiere buscar: ")
+                nombre = input("Ingrese el nombre del producto que quiere buscar: ").strip()
                 producto = buscar_producto(inventario, nombre)
                 if producto:
                     print(
@@ -106,7 +106,7 @@ def main():
                 else:
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "4":
-                nombre = input("Ingrese el nombre del producto que va a actualizar: ")
+                nombre = input("Ingrese el nombre del producto que va a actualizar: ").strip()
                 nueva_cantidad = leer_entero(
                     "Ingrese la nueva cantidad del producto: ", 0
                 )
@@ -115,7 +115,7 @@ def main():
                 else:
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "5":
-                nombre = input("Ingrese el nombre del producto que va a eliminar: ")
+                nombre = input("Ingrese el nombre del producto que va a eliminar: ").strip()
                 if eliminar_producto(inventario, nombre):
                     print("Producto eliminado.")
                 else:

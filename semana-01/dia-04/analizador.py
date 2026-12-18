@@ -7,13 +7,12 @@ def limpiar_palabras(texto):
     return [palabra for palabra in palabras_limpias if palabra]
 
 
-def palabras_unicas(texto):
-    return set(limpiar_palabras(texto))
+def palabras_unicas(palabras):
+    return set(palabras)
 
 
-def contar_palabras(texto):
+def contar_palabras(palabras):
     conteo = {}
-    palabras = limpiar_palabras(texto)
     for palabra in palabras:
         conteo[palabra] = conteo.get(palabra, 0) + 1
     return conteo
@@ -29,12 +28,12 @@ def palabras_largas(palabras, minimo):
     return sorted([palabra for palabra in palabras if len(palabra) >= minimo])
 
 
-def resumen(texto):
-    if texto and limpiar_palabras(texto):
+def resumen(palabras):
+    if palabras:
         return (
-            len(limpiar_palabras(texto)),
-            len(palabras_unicas(texto)),
-            max(limpiar_palabras(texto), key=len),
+            len(palabras),
+            len(palabras_unicas(palabras)),
+            max(palabras, key=len),
         )
     else:
         return (0, 0, "")
@@ -61,11 +60,12 @@ def main():
         match opcion:
             case 1:
                 texto = input("Ingresa cualquier cadena de texto: ")
+                palabras_limpias = limpiar_palabras(texto)
             case 2:
                 if texto:
                     print("=== Resumen ===")
                     total_palabras, total_palabras_unicas, palabra_mas_larga = resumen(
-                        texto
+                        palabras_limpias
                     )
                     if total_palabras:
                         print(
@@ -93,14 +93,15 @@ def main():
                 if texto:
                     print("=== Palabras mas frecuentes ===")
                     n = leer_entero("Ingresar N: ", 1)
-                    print(mas_frecuente(contar_palabras(texto), n))
+                    print(mas_frecuente(contar_palabras(palabras_limpias), n))
                 else:
                     print("Debe ingresar un texto para realizar esta operacion")
             case 4:
                 if texto:
                     print("=== Palabras Unicas ===")
-                    palabras = palabras_unicas(texto)
-                    for index, palabra in enumerate(palabras, 1):
+                    for index, palabra in enumerate(
+                        palabras_unicas(palabras_limpias), 1
+                    ):
                         print(f"{index}. {palabra}")
                 else:
                     print("Debe ingresar un texto para realizar esta operacion")
@@ -110,8 +111,9 @@ def main():
                     minimo = leer_entero(
                         "Digite el minimo de caracteres que deben de tener las palabras: "
                     )
-                    palabras = palabras_largas(texto, minimo)
-                    for index, palabra in enumerate(palabras, 1):
+                    for index, palabra in enumerate(
+                        palabras_largas(palabras_limpias, minimo), 1
+                    ):
                         print(f"{index}. {palabra}")
                 else:
                     print("Debe ingresar un texto para realizar esta operacion")

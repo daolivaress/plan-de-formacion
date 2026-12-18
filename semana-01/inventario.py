@@ -77,7 +77,7 @@ def main():
     inventario = []
     while run:
         mostrar_menu()
-        opcion = input("Elige una opción: ")
+        opcion = leer_entero("Elige una opción: ")
         match opcion:
             case "1":
                 print("== Digite los datos del producto ==")
@@ -97,7 +97,9 @@ def main():
             case "2":
                 mostrar_inventario(inventario)
             case "3":
-                nombre = input("Ingrese el nombre del producto que quiere buscar: ").strip()
+                nombre = input(
+                    "Ingrese el nombre del producto que quiere buscar: "
+                ).strip()
                 producto = buscar_producto(inventario, nombre)
                 if producto:
                     print(
@@ -106,7 +108,9 @@ def main():
                 else:
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "4":
-                nombre = input("Ingrese el nombre del producto que va a actualizar: ").strip()
+                nombre = input(
+                    "Ingrese el nombre del producto que va a actualizar: "
+                ).strip()
                 nueva_cantidad = leer_entero(
                     "Ingrese la nueva cantidad del producto: ", 0
                 )
@@ -115,7 +119,9 @@ def main():
                 else:
                     print("No se encontró el producto con ese nombre en el inventario.")
             case "5":
-                nombre = input("Ingrese el nombre del producto que va a eliminar: ").strip()
+                nombre = input(
+                    "Ingrese el nombre del producto que va a eliminar: "
+                ).strip()
                 if eliminar_producto(inventario, nombre):
                     print("Producto eliminado.")
                 else:
